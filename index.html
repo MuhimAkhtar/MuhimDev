@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="human">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhim Akhtar — Anti-Gravity Cyber Chamber | Software Engineer Portfolio</title>
+  <meta name="description" content="Muhim Akhtar — BS Software Engineering Student at COMSATS University Islamabad. Full-Stack Developer, Problem Solver, 3.82 CGPA. Explore the Anti-Gravity Cyber Chamber." />
+  <meta name="keywords" content="Muhim Akhtar, Software Engineer, COMSATS, Full Stack Developer, Portfolio, CampusConnect" />
+  <meta name="author" content="Muhim Akhtar" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Muhim Akhtar — Anti-Gravity Cyber Chamber" />
+  <meta property="og:description" content="Immersive 3D portfolio of a software engineering student. CGPA 3.82, Full-Stack Developer, Problem Solver." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Muhim Akhtar",
+    "jobTitle": "BS Software Engineering Student | Full-Stack Developer | Problem Solver",
+    "url": "https://github.com/MuhimAkhtar",
+    "email": "muhimakhtar4@gmail.com",
+    "telephone": "+923156726811",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Islamabad",
+      "addressCountry": "PK"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "COMSATS University Islamabad",
+      "department": "Software Engineering"
+    },
+    "knowsAbout": [
+      "Data Structures & Algorithms", "Object-Oriented Programming", "Systems Architecture",
+      "Backend Development", "SEO Strategies", "Cloud Deployment",
+      "Python", "Flask", "C++", "Java", "JavaScript", "MongoDB", "SQL"
+    ],
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "degree",
+      "educationalLevel": "Bachelor of Science",
+      "recognizedBy": {
+        "@type": "CollegeOrUniversity",
+        "name": "COMSATS University Islamabad, Islamabad Campus"
+      }
+    },
+    "sameAs": ["https://github.com/MuhimAkhtar"]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- WEBGL CANVAS (fixed behind everything) -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BOOT SEQUENCE / LOADING SCREEN -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="boot-screen">
+    <div class="boot-container">
+      <div class="boot-header">
+        <span class="boot-logo">⬡</span>
+        <span class="boot-title">MUHIM.DEV SYSTEM v3.82</span>
+      </div>
+      <div class="boot-terminal">
+        <div id="boot-lines"></div>
+        <div class="boot-cursor">█</div>
+      </div>
+      <div class="boot-progress">
+        <div class="boot-progress-track">
+          <div id="boot-progress-fill" class="boot-progress-fill"></div>
+        </div>
+        <span id="boot-progress-text" class="boot-progress-text">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- MODE TOGGLE (persistent top-right) -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="mode-toggle" class="mode-toggle">
+    <button id="mode-human" class="mode-btn active" aria-label="Human Mode">
+      <span class="mode-icon">🎮</span> Human
+    </button>
+    <button id="mode-ai" class="mode-btn" aria-label="AI Agent Mode">
+      <span class="mode-icon">🤖</span> AI
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- NAVIGATION -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <nav id="main-nav" class="main-nav">
+    <div class="nav-logo">
+      <span class="nav-hex">⬡</span> MUHIM<span class="accent">.DEV</span>
+    </div>
+    <div class="nav-links">
+      <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+      <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+      <a href="#dsa" class="nav-link" data-section="dsa">DSA Lab</a>
+      <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SCROLLABLE CONTENT SECTIONS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ─── HERO SECTION ─── -->
+    <section id="hero" class="section section-hero">
+      <div class="hero-content">
+        <div class="hero-badge">COMSATS UNIVERSITY ISLAMABAD • 5TH SEMESTER</div>
+        <h1 class="hero-title">
+          <span class="hero-line">MUHIM</span>
+          <span class="hero-line accent-glow">AKHTAR</span>
+        </h1>
+        <p class="hero-subtitle">
+          <span class="typewriter-text">Full-Stack Developer</span>
+          <span class="hero-divider">|</span>
+          <span class="typewriter-text">Problem Solver</span>
+          <span class="hero-divider">|</span>
+          <span class="typewriter-text">CGPA 3.82</span>
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            <span class="btn-glow"></span>
+            Explore Chamber
+          </a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+      <!-- 3D Avatar + Orbiting Panels rendered via JS -->
+      <div id="hero-3d-mount"></div>
+    </section>
+
+    <!-- ─── PROJECTS SECTION ─── -->
+    <section id="projects" class="section section-projects">
+      <div class="section-header">
+        <span class="section-tag">// MISSION_LOG</span>
+        <h2 class="section-title">Project <span class="accent-glow">Command Center</span></h2>
+        <p class="section-desc">Flagship builds deployed from the cyber chamber</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: CampusConnect -->
+        <article id="project-campusconnect" class="project-pod" data-project="campusconnect">
+          <div class="project-face project-front">
+            <div class="project-status">
+              <span class="status-dot live"></span> LIVE DEPLOYMENT
+            </div>
+            <h3 class="project-name">CampusConnect</h3>
+            <p class="project-tagline">Complete Digital Ecosystem for COMSATS Students</p>
+            <div class="project-features">
+              <span class="feature-tag">Ride-Sharing</span>
+              <span class="feature-tag">Hostel Listings</span>
+              <span class="feature-tag">Marketplace</span>
+              <span class="feature-tag">GPA Calculator</span>
+            </div>
+            <div class="project-meta">
+              <span class="meta-item">cuiconnect.app</span>
+              <span class="meta-item">SEO Optimized</span>
+            </div>
+            <button class="btn btn-arch" id="btn-view-arch">
+              <span class="btn-icon">⚙</span> View Architecture
+            </button>
+          </div>
+          <div class="project-face project-back">
+            <h4 class="arch-title">System Architecture</h4>
+            <div id="arch-diagram" class="arch-diagram">
+              <!-- Rendered via JS: animated node diagram -->
+            </div>
+            <button class="btn btn-arch" id="btn-close-arch">
+              <span class="btn-icon">✕</span> Close Blueprint
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 2: Digital Diary -->
+        <article id="project-diary" class="project-pod" data-project="diary">
+          <div class="project-face project-front">
+            <div class="project-status">
+              <span class="status-dot"></span> OOP VAULT
+            </div>
+            <h3 class="project-name">Digital Diary</h3>
+            <p class="project-tagline">Encrypted Desktop Productivity with Java Swing</p>
+            <div class="project-features">
+              <span class="feature-tag">Serialization</span>
+              <span class="feature-tag">Authentication</span>
+              <span class="feature-tag">Encryption</span>
+              <span class="feature-tag">Java Swing GUI</span>
+            </div>
+            <div class="vault-keypad" id="vault-keypad">
+              <!-- Rendered via JS: glowing numeric keypad -->
+            </div>
+            <button class="btn btn-decrypt" id="btn-decrypt">
+              <span class="btn-icon">🔓</span> Decrypt Vault
+            </button>
+          </div>
+          <div class="vault-reveal" id="vault-reveal">
+            <!-- Revealed after decrypt animation -->
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─── DSA SANDBOX SECTION ─── -->
+    <section id="dsa" class="section section-dsa">
+      <div class="section-header">
+        <span class="section-tag">// ALGORITHM_LAB</span>
+        <h2 class="section-title">DSA <span class="accent-glow">Sandbox</span></h2>
+        <p class="section-desc">96/100 in Data Structures & Algorithms — Interactive proof</p>
+      </div>
+
+      <div class="dsa-container">
+        <div class="dsa-tree-panel">
+          <div class="panel-header">
+            <span class="panel-dot red"></span>
+            <span class="panel-dot yellow"></span>
+            <span class="panel-dot green"></span>
+            <span class="panel-title">binary_search_tree.visualization</span>
+          </div>
+          <canvas id="bst-canvas"></canvas>
+          <div id="bst-tooltip" class="bst-tooltip"></div>
+        </div>
+
+        <div class="dsa-code-panel">
+          <div class="panel-header">
+            <span class="panel-dot red"></span>
+            <span class="panel-dot yellow"></span>
+            <span class="panel-dot green"></span>
+            <span class="panel-title">muhim@cyber-chamber:~/dsa</span>
+          </div>
+          <div id="code-editor" class="code-editor">
+            <!-- Syntax-highlighted code rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SKILLS SECTION ─── -->
+    <section id="skills" class="section section-skills">
+      <div class="section-header">
+        <span class="section-tag">// TECH_ARSENAL</span>
+        <h2 class="section-title">Skills & <span class="accent-glow">Tech Stack</span></h2>
+        <p class="section-desc">Flick the tokens — low-gravity physics enabled</p>
+      </div>
+      <div id="tokens-container" class="tokens-container">
+        <!-- Floating tech tokens rendered via JS -->
+      </div>
+    </section>
+
+    <!-- ─── CONTACT SECTION ─── -->
+    <section id="contact" class="section section-contact">
+      <div class="section-header">
+        <span class="section-tag">// OPEN_CHANNEL</span>
+        <h2 class="section-title">Establish <span class="accent-glow">Connection</span></h2>
+      </div>
+      <div class="contact-grid">
+        <a href="https://github.com/MuhimAkhtar" target="_blank" rel="noopener" class="contact-card" id="contact-github">
+          <div class="contact-icon">⌘</div>
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">MuhimAkhtar</span>
+        </a>
+        <a href="mailto:muhimakhtar4@gmail.com" class="contact-card" id="contact-email">
+          <div class="contact-icon">✉</div>
+          <span class="contact-label">Email</span>
+          <span class="contact-value">muhimakhtar4@gmail.com</span>
+        </a>
+        <div class="contact-card" id="contact-phone">
+          <div class="contact-icon">☎</div>
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">03156726811</span>
+        </div>
+        <div class="contact-card" id="contact-location">
+          <div class="contact-icon">◎</div>
+          <span class="contact-label">Location</span>
+          <span class="contact-value">Islamabad, Pakistan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="site-footer">
+      <p>Engineered in the Anti-Gravity Cyber Chamber &copy; 2025 Muhim Akhtar</p>
+    </footer>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- AI CHATBOT PANEL -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="chatbot-trigger" class="chatbot-trigger">
+    <div class="chatbot-pulse"></div>
+    <span class="chatbot-label">Muhim.AI</span>
+  </div>
+
+  <div id="chatbot-panel" class="chatbot-panel">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <span class="chatbot-avatar">⬡</span>
+        <div>
+          <span class="chatbot-name">Muhim.AI</span>
+          <span class="chatbot-status">Command Link Active</span>
+        </div>
+      </div>
+      <button id="chatbot-close" class="chatbot-close" aria-label="Close chat">✕</button>
+    </div>
+    <div id="chatbot-messages" class="chatbot-messages">
+      <div class="chat-msg bot">
+        <div class="chat-bubble">Yo, I'm Muhim's AI twin. Ask me anything about his engineering work, projects, or capabilities. I don't do small talk — let's get technical. ⚡</div>
+      </div>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" class="chatbot-input" placeholder="Ask Muhim.AI..." autocomplete="off" />
+      <button id="chatbot-send" class="chatbot-send" aria-label="Send message">→</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- AI-MODE SEMANTIC FALLBACK (hidden in human mode) -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="ai-mode-content" class="ai-mode-content" aria-hidden="true">
+    <article itemscope itemtype="https://schema.org/Person">
+      <h1 itemprop="name">Muhim Akhtar</h1>
+      <p itemprop="jobTitle">BS Software Engineering Student | Full-Stack Developer | Problem Solver</p>
+      <dl>
+        <dt>Institution</dt><dd itemprop="alumniOf">COMSATS University Islamabad, Islamabad Campus</dd>
+        <dt>Semester</dt><dd>5th (Expected Graduation: 2028)</dd>
+        <dt>CGPA</dt><dd>3.82 / 4.00</dd>
+        <dt>DSA Score</dt><dd>96/100</dd>
+        <dt>Core Computing GPA</dt><dd>4.0</dd>
+        <dt>SRE GPA</dt><dd>4.0</dd>
+        <dt>Achievement</dt><dd>2nd Semester Certificate of Merit</dd>
+        <dt>Core Strengths</dt>
+        <dd>Data Structures &amp; Algorithms, OOP, Systems Architecture, Backend Development, SEO, Cloud Deployment</dd>
+        <dt>GitHub</dt><dd><a itemprop="url" href="https://github.com/MuhimAkhtar">github.com/MuhimAkhtar</a></dd>
+        <dt>Email</dt><dd itemprop="email">muhimakhtar4@gmail.com</dd>
+        <dt>Phone</dt><dd itemprop="telephone">03156726811</dd>
+        <dt>Location</dt><dd>Islamabad, Pakistan</dd>
+      </dl>
+      <section>
+        <h2>Projects</h2>
+        <article>
+          <h3>CampusConnect (cuiconnect.app)</h3>
+          <p>Complete digital ecosystem for COMSATS students: ride-sharing, hostel listings, marketplace, GPA calculators. Built with Python Flask, MongoDB, Vercel, Cloudflare. Fully SEO optimized.</p>
+        </article>
+        <article>
+          <h3>Digital Diary with Lock</h3>
+          <p>Polished desktop productivity app with Java Swing GUI, serialization, user authentication, and data encryption. Emphasizes OOP fundamentals.</p>
+        </article>
+      </section>
+      <section>
+        <h2>Technical Skills</h2>
+        <ul>
+          <li>Python</li><li>Flask</li><li>C++</li><li>Java</li>
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>MongoDB</li>
+          <li>GitHub</li><li>Vercel</li><li>Cloudflare</li>
+          <li>DSA</li><li>OOP</li><li>Software Engineering</li><li>SRS</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
